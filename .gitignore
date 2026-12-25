@@ -1,0 +1,29 @@
+# Raw dataset (do not commit; download link documented in README.md)
+data/raw/
+*.zip
+orders.csv
+customers.csv
+stores.csv
+riders.csv
+experiment_assignment.csv
+cost_sheet.json
+cost_rider_by_hour.csv
+questions.md
+
+# Local intermediate / cache
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.DS_Store
+Thumbs.db
+
+# Secrets
+.env
+.streamlit/secrets.toml
+*.pem
+*.key
+
+# Temporary scratch
+tmp/
+*.log
