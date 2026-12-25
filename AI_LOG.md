@@ -30,3 +30,9 @@ Honest log of how AI was used, how every result was verified, and real errors ca
 ### 4. DuckDB Interval Syntax & Decimal/Float Assertion (Phase 1)
 - **Before:** `+ INTERVAL 5 HOUR 30 MINUTE` raised `ParserException`; `abs(sn_stats[3] - alloc_sum)` raised `TypeError: Decimal - float`.
 - **After:** Switched to `+ INTERVAL 330 MINUTE` and explicit `float(...)` casts; pipeline completed with all assertions passing.
+
+### 5. Rank-Deficient OLS Formula in Novelty Trend Test (Phase 3 — Major Catch!)
+- **What happened:** In `src/experiment.py`, I originally wrote `night_orders ~ is_trt * week_since_launch + C(week_num)`. Because `week_since_launch` is a linear function of `week_num`, it was **perfectly collinear** with the week fixed effects `C(week_num)` (`rank = 10` for `11` parameters).
+- **Before:** Cluster-robust sandwich SE blew up (`SE(t) = 1.96e13`, `is_trt:week_since_launch` returned `coef = -0.003374, p = 0.8744`, or `NaN` in standalone rerun), which would have falsely concluded "no significant novelty trend!"
+- **How caught:** Sanity-checked against the raw weekly lift table (+36.57% in W9 falling monotonically to −0.03% in W16), early-vs-late comparison (p = 5.47×10⁻⁹), and WLS slope test (−4.03 pp/week, p = 0.0027). The contradiction forced an immediate regression rank diagnostic.
+- **After:** Switched to the full-rank formula `night_orders ~ is_trt + C(week_num) + is_trt:week_since_launch` and added a hard `np.linalg.matrix_rank` assertion. True result: **`coef = -0.003375 orders/user/week, SE = 0.000449, p = 5.37×10⁻¹⁴`** — decisive confirmation of a novelty effect!

@@ -19,3 +19,10 @@
 - Key finding: Nights are NOT margin-positive (**-₹21.52/order** vs Day **+₹97.17/order**; total night contribution **-₹631,513.43**). Hyderabad is worst (**-₹52.14/order**).
 - Checked refund sensitivities (-₹24.36 and -₹34.44/night order); logged all conflicts & ambiguities in `DECISIONS.md`.
 - Exported <1 MB precomputed dashboard tables to `data/app/`.
+
+## Phase 3: Experiment Analysis (M4) — PASSED (2026-12-25)
+- Verified 100% compliance (control night=₹25, treatment night=₹0, all day=₹15) across all 42,000 assigned users (20,902 vs 21,098).
+- Randomisation passed SRM (chi2=0.91, p=0.339) and covariate balance (max |SMD|=0.0256).
+- Average lift was +14.86% night orders/user (CUPED p=1.64e-10) but **−₹12.48/user** night contribution before store cost (p=5.50e-48) and **−₹7.47/user** total contribution (p=0.020); marginal cost of each incremental night order was **−₹129.20**.
+- Fixed rank-deficient OLS formula in novelty test (logged in `AI_LOG.md`): true trend is **−0.003375 orders/user/week (p=5.37e-14)**; weekly lift decayed from **+36.57% (W9)** to **−0.03% (W16)**.
+- Exported precomputed experiment tables to `data/app/` and `data/processed/experiment_results.json`.
