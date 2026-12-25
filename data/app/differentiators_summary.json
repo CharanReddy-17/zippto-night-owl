@@ -1,0 +1,56 @@
+{
+  "kfc_oos_summary": {
+    "blended_all_stores_w13_16_net": -326372.07,
+    "blended_keep_only_w13_16_net": -9614.21,
+    "blended_keep_count": 2,
+    "blended_sign_accuracy": "14/16",
+    "ctrl25_all_stores_w13_16_net": -172810.74,
+    "ctrl25_keep_only_w13_16_net": 31295.81,
+    "ctrl25_keep_count": 4,
+    "ctrl25_sign_accuracy": "12/16"
+  },
+  "thresholds": {
+    "blended_current": {
+      "orders_per_store_night": 32.75,
+      "breakeven_orders_per_store_night": 47.22,
+      "opn_lift_needed_pct": 44.2,
+      "current_avg_fee": 11.58,
+      "breakeven_fee_inr": 33.1,
+      "current_rider_cost": 58.0,
+      "breakeven_rider_cost_inr": 36.48,
+      "current_store_cost_per_night": 2300.0,
+      "breakeven_store_cost_per_night_inr": 1595.19,
+      "current_aov": 475.08,
+      "breakeven_aov_inr": 572.9
+    },
+    "paid_25_no_promo": {
+      "est_orders_per_store_night_100pct": 30.47,
+      "contrib_before_store_per_order": 61.99,
+      "breakeven_orders_per_store_night": 37.11,
+      "opn_gap_pct": 21.8,
+      "breakeven_fee_inr": 38.49,
+      "breakeven_rider_cost_inr": 44.51,
+      "breakeven_store_cost_per_night_inr": 1888.99
+    }
+  },
+  "pilot": {
+    "scope": "End free night delivery immediately. Run a 4-week paid-delivery pilot (\u20b925+ fee, or \u20b929\u2013\u20b939 test in Gurugram/Hyderabad) focused on Bengaluru & Mumbai night stores (8 stores, 00:00\u201304:00 IST); pause/close Hyderabad & Gurugram late-night hours (02:00\u201304:00) or run full \u20b939 fee + \u20b9450 MOV.",
+    "duration_weeks": 4,
+    "kill_rules": [
+      "Close any store whose 2-week rolling contribution per store-night is < -\u20b9200 (after \u20b92,300 fixed store cost) OR orders/night < 37.0 (break-even at \u20b925 fee).",
+      "Pause any city-hour slot with < 6 orders/store-hour AND contribution before store cost < \u20b9575/store-hour for 2 consecutive weeks.",
+      "Halt any promo/fee cut unless incremental contribution per user (total day + night, before store cost) has lower 95% CI > \u20b90 after week 4.",
+      "Operational guardrail: pause store-night if on-time % drops below 75% or refund rate exceeds 3.5% for 2 consecutive weeks."
+    ]
+  },
+  "habit_meta": {
+    "naive_vs_causal_day_order_gap": -0.5618,
+    "night_user_post_minus_pre_orders": -0.0148,
+    "day_only_post_minus_pre_orders": 0.2379,
+    "corr_night_day": 0.0007,
+    "corr_night_pre": 0.0082,
+    "n_night_users": 8968,
+    "n_day_only_users": 28612,
+    "n_inactive_users": 4420
+  }
+}

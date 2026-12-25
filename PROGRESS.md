@@ -26,3 +26,9 @@
 - Average lift was +14.86% night orders/user (CUPED p=1.64e-10) but **−₹12.48/user** night contribution before store cost (p=5.50e-48) and **−₹7.47/user** total contribution (p=0.020); marginal cost of each incremental night order was **−₹129.20**.
 - Fixed rank-deficient OLS formula in novelty test (logged in `AI_LOG.md`): true trend is **−0.003375 orders/user/week (p=5.37e-14)**; weekly lift decayed from **+36.57% (W9)** to **−0.03% (W16)**.
 - Exported precomputed experiment tables to `data/app/` and `data/processed/experiment_results.json`.
+
+## Phase 4: Differentiators — PASSED (2026-12-25)
+- Keep/Fix/Close map (both blended & control-only ₹25 counterfactual) trained on W9–W12 and evaluated out-of-sample on W13–W16: keeping the 4 profitable Bengaluru stores at ₹25 fee swings W13–W16 from **−₹172,811** to **+₹31,296** (+₹204,107).
+- City × hour analysis shows 00:00–02:00 IST profitable in Bengaluru (+₹517/+₹205 per store-hr) and Mumbai (+₹373/+₹113) at ₹25 fee; 02:00–04:00 loses money in every city if fixed cost scales pro-rata.
+- Habit test exposes naive vs causal gap: naive `total_contrib_pre` appears **+₹107.54/user** higher for night users vs day-only active, yet RCT proves free delivery cuts total contribution **−₹7.47/user (p=0.020)** and produces no significant day-order lift (`p=0.275`, CUPED `p=0.112`); `corr(night, day) = 0.0007`.
+- Computed exact algebraic break-even thresholds (blended: 47.22 orders/night or ₹33.10 fee; paid ₹25: 37.11 orders/night) and 4-week pilot kill rules.

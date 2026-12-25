@@ -1,0 +1,17 @@
+{
+  "store_nights_8wk": 896,
+  "orders_8wk": 29343,
+  "orders_per_store_night": 32.7489,
+  "avg_gmv": 475.076,
+  "avg_discount": 10.84,
+  "avg_fee": 11.5777,
+  "avg_rider_cost": 58.0,
+  "avg_packaging": 7.0,
+  "night_store_cost": 2300.0,
+  "paid25_est_opn": 30.4748,
+  "paid25_avg_gmv": 474.5427,
+  "paid25_avg_discount": 10.9733,
+  "paid25_avg_fee": 25.0,
+  "paid25_avg_rider_cost": 58.0,
+  "paid25_avg_packaging": 7.0
+}
