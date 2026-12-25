@@ -36,3 +36,11 @@ Honest log of how AI was used, how every result was verified, and real errors ca
 - **Before:** Cluster-robust sandwich SE blew up (`SE(t) = 1.96e13`, `is_trt:week_since_launch` returned `coef = -0.003374, p = 0.8744`, or `NaN` in standalone rerun), which would have falsely concluded "no significant novelty trend!"
 - **How caught:** Sanity-checked against the raw weekly lift table (+36.57% in W9 falling monotonically to −0.03% in W16), early-vs-late comparison (p = 5.47×10⁻⁹), and WLS slope test (−4.03 pp/week, p = 0.0027). The contradiction forced an immediate regression rank diagnostic.
 - **After:** Switched to the full-rank formula `night_orders ~ is_trt + C(week_num) + is_trt:week_since_launch` and added a hard `np.linalg.matrix_rank` assertion. True result: **`coef = -0.003375 orders/user/week, SE = 0.000449, p = 5.37×10⁻¹⁴`** — decisive confirmation of a novelty effect!
+
+### 6. PDF Rupee Glyph Rendering (`■`) & Template TypeError (Phase 6)
+- **What happened:** First run of `src/generate_memo_pdf.py` failed with `TypeError` because `q9` mapped period → row dict instead of `refund_rate_pct`. Second run passed `pages == 1`, **but visual inspection via `read_file` caught black boxes (`■`) replacing every `₹` symbol** because ReportLab's built-in `Helvetica` lacks `U+20B9`.
+- **Before:** Every rupee figure rendered as `■-21.52`, `■25+`, `■31,296`.
+- **After:** Fixed `q9` dict comprehension and registered cross-platform Unicode `DejaVuSans` (bundled with `matplotlib`); re-inspected page 1 visually — all `₹`, `→`, `−`, `×`, `≥` symbols now render crisply on 1 exact A4 page.
+
+### 7. Streamlit `use_container_width` Deprecation & Dashboard Smoke Test (Phase 5)
+- **Caught via:** `streamlit.testing.v1.AppTest` run across initial load, empty City filter, single City filter, Control-group filter, and Simulator slider (`Delivery Fee = 35.0`). Zero exceptions; all unfiltered headline metrics matched `ANSWERS.md`. Replaced deprecated `use_container_width=True` with `width="stretch"`.

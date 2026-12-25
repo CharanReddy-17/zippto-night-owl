@@ -1,0 +1,209 @@
+{
+  "waterfall": [
+    {
+      "step": "Raw orders.csv",
+      "delta": 340249,
+      "remaining": 340249
+    },
+    {
+      "step": "Exact duplicates",
+      "delta": -1133,
+      "remaining": 339116
+    },
+    {
+      "step": "Cross-source / city dups",
+      "delta": -2569,
+      "remaining": 336547
+    },
+    {
+      "step": "Refund rows aggregated",
+      "delta": -10005,
+      "remaining": 326542
+    },
+    {
+      "step": "Test orders excluded",
+      "delta": -900,
+      "remaining": 325642
+    },
+    {
+      "step": "Cancelled orders excluded",
+      "delta": -8661,
+      "remaining": 316981
+    }
+  ],
+  "utc_raw_rows": 102224,
+  "dups_removed": 3702,
+  "exact_dups": 1133,
+  "near_dups": 2569,
+  "clean_delivered": 316981,
+  "hour_alignment": [
+    {
+      "hour": 0,
+      "app_raw": 9010,
+      "pos_raw": 400,
+      "app_ist": 9010,
+      "pos_ist": 3952
+    },
+    {
+      "hour": 1,
+      "app_raw": 6572,
+      "pos_raw": 1381,
+      "app_ist": 6572,
+      "pos_ist": 2724
+    },
+    {
+      "hour": 2,
+      "app_raw": 3903,
+      "pos_raw": 2192,
+      "app_ist": 3903,
+      "pos_ist": 1708
+    },
+    {
+      "hour": 3,
+      "app_raw": 2190,
+      "pos_raw": 3071,
+      "app_ist": 2190,
+      "pos_ist": 960
+    },
+    {
+      "hour": 4,
+      "app_raw": 0,
+      "pos_raw": 4096,
+      "app_ist": 0,
+      "pos_ist": 0
+    },
+    {
+      "hour": 5,
+      "app_raw": 0,
+      "pos_raw": 4960,
+      "app_ist": 0,
+      "pos_ist": 0
+    },
+    {
+      "hour": 6,
+      "app_raw": 2106,
+      "pos_raw": 5427,
+      "app_ist": 2106,
+      "pos_ist": 866
+    },
+    {
+      "hour": 7,
+      "app_raw": 4222,
+      "pos_raw": 5001,
+      "app_ist": 4222,
+      "pos_ist": 1807
+    },
+    {
+      "hour": 8,
+      "app_raw": 6245,
+      "pos_raw": 4471,
+      "app_ist": 6245,
+      "pos_ist": 2632
+    },
+    {
+      "hour": 9,
+      "app_raw": 8678,
+      "pos_raw": 4540,
+      "app_ist": 8678,
+      "pos_ist": 3601
+    },
+    {
+      "hour": 10,
+      "app_raw": 10559,
+      "pos_raw": 5055,
+      "app_ist": 10559,
+      "pos_ist": 4537
+    },
+    {
+      "hour": 11,
+      "app_raw": 12658,
+      "pos_raw": 5886,
+      "app_ist": 12658,
+      "pos_ist": 5400
+    },
+    {
+      "hour": 12,
+      "app_raw": 12694,
+      "pos_raw": 6949,
+      "app_ist": 12694,
+      "pos_ist": 5426
+    },
+    {
+      "hour": 13,
+      "app_raw": 10465,
+      "pos_raw": 7816,
+      "app_ist": 10465,
+      "pos_ist": 4490
+    },
+    {
+      "hour": 14,
+      "app_raw": 10618,
+      "pos_raw": 8196,
+      "app_ist": 10618,
+      "pos_ist": 4474
+    },
+    {
+      "hour": 15,
+      "app_raw": 10433,
+      "pos_raw": 7769,
+      "app_ist": 10433,
+      "pos_ist": 4535
+    },
+    {
+      "hour": 16,
+      "app_raw": 12780,
+      "pos_raw": 6377,
+      "app_ist": 12780,
+      "pos_ist": 5592
+    },
+    {
+      "hour": 17,
+      "app_raw": 14866,
+      "pos_raw": 4515,
+      "app_ist": 14866,
+      "pos_ist": 6345
+    },
+    {
+      "hour": 18,
+      "app_raw": 16639,
+      "pos_raw": 3779,
+      "app_ist": 16639,
+      "pos_ist": 7424
+    },
+    {
+      "hour": 19,
+      "app_raw": 19108,
+      "pos_raw": 3348,
+      "app_ist": 19108,
+      "pos_ist": 8195
+    },
+    {
+      "hour": 20,
+      "app_raw": 18915,
+      "pos_raw": 2174,
+      "app_ist": 18915,
+      "pos_ist": 8194
+    },
+    {
+      "hour": 21,
+      "app_raw": 16943,
+      "pos_raw": 1347,
+      "app_ist": 16943,
+      "pos_ist": 7326
+    },
+    {
+      "hour": 22,
+      "app_raw": 12868,
+      "pos_raw": 478,
+      "app_ist": 12868,
+      "pos_ist": 5509
+    },
+    {
+      "hour": 23,
+      "app_raw": 8421,
+      "pos_raw": 0,
+      "app_ist": 8421,
+      "pos_ist": 3531
+    }
+  ]
+}

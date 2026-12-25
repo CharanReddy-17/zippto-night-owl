@@ -32,3 +32,13 @@
 - City × hour analysis shows 00:00–02:00 IST profitable in Bengaluru (+₹517/+₹205 per store-hr) and Mumbai (+₹373/+₹113) at ₹25 fee; 02:00–04:00 loses money in every city if fixed cost scales pro-rata.
 - Habit test exposes naive vs causal gap: naive `total_contrib_pre` appears **+₹107.54/user** higher for night users vs day-only active, yet RCT proves free delivery cuts total contribution **−₹7.47/user (p=0.020)** and produces no significant day-order lift (`p=0.275`, CUPED `p=0.112`); `corr(night, day) = 0.0007`.
 - Computed exact algebraic break-even thresholds (blended: 47.22 orders/night or ₹33.10 fee; paid ₹25: 37.11 orders/night) and 4-week pilot kill rules.
+
+## Phase 5: Dashboard (M5) — BUILT & VERIFIED (2026-12-25)
+- Built `app.py` reading exclusively compact precomputed files from `data/app/` (~1.1 MB total).
+- 6 tabs: Executive Decision & Drill-Down (`City → Store → Hour`), Unit Economics (P&L waterfall + refund sensitivity), Experiment & Habit Test (SRM, balance, novelty decay, naive vs causal), Keep/Fix/Close & Interactive Simulator, Data Quality (UTC→IST proof), and 12 Answers.
+- Verified with `streamlit.testing.v1.AppTest`: zero exceptions, unfiltered Orders (`173,726`), Night Margin (`−₹21.52`), Repeat Rate (`85.72%`), Q1/Q10/Q11 match `ANSWERS.md`; empty-filter warning and Simulator sliders pass.
+
+## Phase 6: Documents — COMPLETE (2026-12-25)
+- Generated strictly 1-page `CFO_MEMO.pdf` with Unicode `DejaVuSans` (visually verified page image, zero glyph bugs).
+- Wrote `REPORT.md`, `README.md`, `WALKTHROUGH.md` (with 25 interview Q&As), `src/run_all.py`, and finalized `AI_LOG.md`.
+- Pending user action: create public GitHub repo under `CharanReddy-17` (no `gh` CLI installed) and deploy to Streamlit Community Cloud, then test public URL logged out.
