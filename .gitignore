@@ -11,6 +11,9 @@ cost_rider_by_hour.csv
 questions.md
 
 # Local intermediate / cache
+data/processed/*.duckdb
+data/processed/clean_orders.parquet
+data/processed/orders_all_deduped.parquet
 __pycache__/
 *.pyc
 .venv/
