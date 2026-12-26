@@ -35,4 +35,5 @@ Night delivery is **not margin-positive overall** (−₹21.52/order vs +₹97.1
 - **Decisions & Sensitivities:** [`DECISIONS.md`](DECISIONS.md)
 - **AI Log:** [`AI_LOG.md`](AI_LOG.md)
 - **Code Walkthrough & Interview Prep:** [`WALKTHROUGH.md`](WALKTHROUGH.md)
-- **Live Dashboard:** *(deploy link added after GitHub push + Streamlit Cloud deploy)*
+- **Live Dashboard:** https://zippto-night-owl-123.streamlit.app/
+- **GitHub Repository:** https://github.com/CharanReddy-17/zippto-night-owl

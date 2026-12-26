@@ -4,7 +4,7 @@
 > **Verdict:** **Stop free night delivery, close Hyderabad & Gurugram night shifts, and run a 4-week paid-delivery (₹25+) pilot in Bengaluru & Mumbai.**
 
 ## Quick Links
-- **Live Dashboard:** *(to be updated after Streamlit Community Cloud deployment)*
+- **Live Dashboard:** https://zippto-night-owl-123.streamlit.app/
 - **1-Page CFO Memo:** [`CFO_MEMO.pdf`](CFO_MEMO.pdf)
 - **12 Answers & Exact SQL:** [`ANSWERS.md`](ANSWERS.md)
 - **Full Report (M1–M7):** [`REPORT.md`](REPORT.md)
